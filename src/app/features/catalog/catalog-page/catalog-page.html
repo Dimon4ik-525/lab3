@@ -1,0 +1,21 @@
+<input
+  type="text"
+  placeholder="Пошук за назвою"
+  [value]="query()"
+  (input)="query.set($any($event.target).value)"
+/>
+
+<p>Мінімальна оцінка:</p>
+<app-rating [(value)]="minRating" />
+
+<div class="grid">
+  @for (game of filteredGames(); track game.id) {
+    <app-game-card [game]="game" (addToCart)="addToCart($event)" />
+  }
+</div>
+
+<h2>Нові надходження</h2>
+<button type="button" (click)="addMutable(games[0])">A (push)</button>
+<button type="button" (click)="addImmutable(games[1])"> B (new array)</button>
+<p>Лічильник: {{ newArrivals.length }}</p>
+<app-new-arrivals [games]="newArrivals" />
